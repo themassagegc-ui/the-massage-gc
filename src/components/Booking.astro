@@ -1,0 +1,47 @@
+---
+import { site } from '../data/site';
+import { getDictionary } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import Button from './Button.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section
+  id="contact"
+  class="relative overflow-hidden bg-[linear-gradient(180deg,var(--color-ink)_0%,#17150f_100%)] py-24 text-center sm:py-28 lg:py-32"
+>
+  <div class="mx-auto max-w-[760px] px-6">
+    <span class="mx-auto mb-8 block h-px w-16 origin-center bg-gold/70" data-reveal="line" aria-hidden="true"></span>
+    <h2
+      class="font-display text-[clamp(36px,4.6vw,58px)] leading-[1.04] font-medium"
+      data-reveal="mask"
+    >
+      {t.booking.title}
+    </h2>
+    <p
+      class="mx-auto mt-5 max-w-[54ch] text-[17px] leading-[1.8] text-beige lg:text-[18.5px]"
+      data-reveal
+      style="--reveal-delay:80ms"
+    >
+      {t.booking.text}
+    </p>
+    <div
+      class="mt-9 flex flex-wrap justify-center gap-3.5"
+      data-reveal
+      style="--reveal-delay:140ms"
+    >
+      <Button href={site.bookingUrl} variant="fill" target="_blank" rel="noopener noreferrer">
+        {t.booking.primary}
+      </Button>
+      <Button href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
+        {t.booking.secondary}
+      </Button>
+    </div>
+  </div>
+</section>

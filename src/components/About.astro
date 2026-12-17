@@ -1,0 +1,80 @@
+---
+import aboutImg from '../assets/about.jpg';
+import { getDictionary } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import FramedPhoto from './FramedPhoto.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section id="about" class="bg-charcoal py-24 sm:py-28 lg:py-32">
+  <div
+    class="mx-auto grid max-w-[1200px] items-center gap-14 px-6 lg:grid-cols-[.85fr_1.15fr] lg:gap-20"
+  >
+    <div class="mx-auto w-full max-w-[420px] lg:max-w-[440px]">
+      <FramedPhoto
+        src={aboutImg}
+        alt={t.about.imageAlt}
+        frameSide="left"
+        loading="lazy"
+        revealDelay="0ms"
+      />
+    </div>
+
+    <div>
+      <h2
+        class="font-display text-[clamp(36px,4.6vw,58px)] leading-[1.04] font-medium"
+        data-reveal="mask"
+      >
+        {t.about.title}
+      </h2>
+      <p
+        class="mt-6 max-w-[65ch] text-[17px] leading-[1.85] text-beige lg:text-[18.5px]"
+        data-reveal
+        style="--reveal-delay:80ms"
+      >
+        {t.about.body}
+      </p>
+
+      <p
+        class="mt-10 text-[12px] font-medium tracking-[.22em] text-gold uppercase lg:text-[13px]"
+        data-reveal
+        style="--reveal-delay:140ms"
+      >
+        {t.about.techniquesTitle}
+      </p>
+      <ul class="mt-4 grid list-none gap-x-8 gap-y-3 p-0 sm:grid-cols-2">
+        {
+          t.about.techniques.map((item, i) => (
+            <li
+              class="relative pl-6 text-[15.5px] text-cream/90 before:absolute before:top-[.72em] before:left-0 before:h-px before:w-3 before:bg-gold before:content-[''] lg:text-[16.5px]"
+              data-reveal
+              style={`--reveal-delay:${180 + i * 70}ms`}
+            >
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div
+        class="mt-10 flex items-center gap-4"
+        data-reveal
+        style="--reveal-delay:460ms"
+      >
+        <span class="h-px w-10 bg-gold/70" aria-hidden="true"></span>
+        <div>
+          <p class="font-display text-[24px] leading-none text-gold-light italic lg:text-[26px]">
+            {t.about.signatureName}
+          </p>
+          <p class="mt-1.5 text-[12.5px] tracking-[.06em] text-muted lg:text-[13.5px]">{t.about.signatureRole}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

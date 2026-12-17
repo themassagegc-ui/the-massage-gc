@@ -1,0 +1,200 @@
+---
+import '../styles/global.css';
+import cormorant500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import jost400 from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
+import { reviews } from '../data/reviews';
+import { openingHours, site } from '../data/site';
+import { treatments } from '../data/treatments';
+import { getDictionary } from '../i18n';
+import {
+  defaultLocale,
+  localeMeta,
+  locales,
+  pathForLocale,
+  type Locale,
+} from '../i18n/locales';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { locale, title, description, noindex = false } = Astro.props;
+const t = getDictionary(locale);
+const meta = localeMeta[locale];
+
+const siteBase = Astro.site ?? new URL('https://the-massage-gc.pages.dev');
+const canonical = new URL(pathForLocale(locale), siteBase).href;
+const ogImage = new URL('/og-image.jpg', siteBase).href;
+const alternates = locales.map((code) => ({
+  hreflang: localeMeta[code].htmlLang,
+  href: new URL(pathForLocale(code), siteBase).href,
+}));
+const xDefault = new URL(pathForLocale(defaultLocale), siteBase).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HealthAndBeautyBusiness',
+  '@id': `${canonical}#business`,
+  name: site.name,
+  alternateName: site.legalName,
+  description,
+  url: canonical,
+  image: ogImage,
+  telephone: site.phoneDisplay,
+  priceRange: '€€',
+  currenciesAccepted: 'EUR',
+  paymentAccepted: 'Cash, Credit Card',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    addressCountry: site.address.countryCode,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.geo.lat,
+    longitude: site.geo.lng,
+  },
+  areaServed: ['Arguineguín', 'Patalavaca', 'Anfi del Mar', 'Puerto Rico', 'Mogán'].map(
+    (name) => ({ '@type': 'Place', name }),
+  ),
+  sameAs: [site.mapsReviewsUrl],
+  openingHoursSpecification: openingHours.map((slot) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: [...slot.schemaDays],
+    opens: slot.opens,
+    closes: slot.closes,
+  })),
+  review: reviews.map((review) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name: review.author },
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: review.rating,
+      bestRating: 5,
+    },
+    reviewBody: review.text[locale],
+  })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: t.treatments.title,
+    itemListElement: treatments.map((treatment) => ({
+      '@type': 'Offer',
+      price: treatment.price,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      itemOffered: {
+        '@type': 'Service',
+        name: treatment.copy[locale].name,
+        description: treatment.copy[locale].summary,
+      },
+    })),
+  },
+};
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} class="bg-ink">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}
+    />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      !noindex &&
+        alternates.map((alt) => (
+          <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+        ))
+    }
+    {!noindex && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+    <meta name="theme-color" content="#0e0e0f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.hero.subtitle} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      locales
+        .filter((code) => code !== locale)
+        .map((code) => (
+          <meta property="og:locale:alternate" content={localeMeta[code].ogLocale} />
+        ))
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href={cormorant500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jost400} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-ink font-body text-[17px] leading-[1.75] font-normal text-cream antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:border focus:border-gold focus:bg-ink focus:px-4 focus:py-3 focus:text-[14px] focus:text-gold-light"
+    >
+      {t.common.skip}
+    </a>
+    <slot />
+
+    <script>
+      const items = document.querySelectorAll('[data-reveal]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-revealed'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const target = entry.target;
+              if (target.hasAttribute('data-reveal')) {
+                target.classList.add('is-revealed');
+              } else {
+                // Los titulares con máscara (clip-path) tienen intersección cero:
+                // se observa su contenedor y se revelan sus titulares.
+                target
+                  .querySelectorAll('[data-reveal="mask"]')
+                  .forEach((el) => el.classList.add('is-revealed'));
+              }
+              observer.unobserve(target);
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
+        );
+
+        const observedParents = new Set();
+        items.forEach((el) => {
+          if (el.getAttribute('data-reveal') === 'mask' && el.parentElement) {
+            if (!observedParents.has(el.parentElement)) {
+              observedParents.add(el.parentElement);
+              observer.observe(el.parentElement);
+            }
+          } else {
+            observer.observe(el);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+---
+import heroImg from '../assets/hero.jpg';
+import { site } from '../data/site';
+import { getDictionary } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import Button from './Button.astro';
+import FramedPhoto from './FramedPhoto.astro';
+import Stars from './Stars.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<header
+  id="top"
+  class="relative flex min-h-[100svh] items-center overflow-hidden bg-[radial-gradient(ellipse_at_80%_18%,#28241b_0,var(--color-ink)_58%)] pt-[128px] pb-20 sm:pb-24 lg:pt-[132px]"
+>
+  <div class="mx-auto grid w-full max-w-[1200px] items-center gap-14 px-6 lg:grid-cols-[1.1fr_.82fr] lg:gap-20">
+    <div>
+      <h1
+        class="hero-item font-display text-[clamp(48px,7vw,94px)] leading-[.98] font-medium tracking-[-.01em]"
+        style="--enter:0"
+      >
+        {t.hero.titleA}<br /><em class="text-gold-light italic">{t.hero.titleB}</em>
+      </h1>
+      <p
+        class="hero-item mt-7 max-w-[34ch] font-display text-[clamp(22px,2.5vw,30px)] leading-[1.28] text-gold-light"
+        style="--enter:1"
+      >
+        {t.hero.subtitle}
+      </p>
+      <p
+        class="hero-item mt-5 max-w-[54ch] text-[17px] leading-[1.8] text-beige lg:text-[18.5px]"
+        style="--enter:2"
+      >
+        {t.hero.intro}
+      </p>
+      <div class="hero-item mt-9 flex flex-wrap gap-3.5" style="--enter:3">
+        <Button href={site.bookingUrl} variant="fill" target="_blank" rel="noopener noreferrer">
+          {t.hero.ctaPrimary}
+        </Button>
+        <Button href="#treatments">{t.hero.ctaSecondary}</Button>
+      </div>
+      <div
+        class="hero-item mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13.5px] text-muted lg:text-[14.5px]"
+        style="--enter:4"
+      >
+        <span class="inline-flex items-center gap-2.5">
+          <Stars class="text-gold" />
+          <span>{t.hero.proofRating}</span>
+        </span>
+        <span>{t.hero.proofSessions}</span>
+        <span>{t.hero.proofLanguages}</span>
+      </div>
+    </div>
+
+    <div class="hero-photo relative mx-auto w-full max-w-[420px] lg:max-w-[460px] lg:justify-self-end">
+      <FramedPhoto
+        src={heroImg}
+        alt={t.hero.imageAlt}
+        frameSide="right"
+        reveal={false}
+        priority
+        imgClass="hero-photo-img object-[50%_25%]"
+      />
+    </div>
+  </div>
+
+  <div
+    class="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[10px] font-medium tracking-[.3em] text-muted/80 uppercase lg:flex"
+    aria-hidden="true"
+  >
+    {t.hero.scroll}
+    <span class="block h-9 w-px bg-linear-to-b from-gold/70 to-transparent"></span>
+  </div>
+</header>

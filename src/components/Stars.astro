@@ -1,0 +1,17 @@
+---
+interface Props {
+  class?: string;
+  size?: string;
+}
+const { class: className, size = 'size-[13px]' } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-0.5', className]} aria-hidden="true">
+  {
+    Array.from({ length: 5 }).map(() => (
+      <svg viewBox="0 0 24 24" class:list={[size, 'fill-current']} aria-hidden="true">
+        <path d="M12 2.25l2.94 6.02 6.64.9-4.84 4.65 1.2 6.6L12 17.3l-5.94 3.12 1.2-6.6L2.42 9.17l6.64-.9L12 2.25z" />
+      </svg>
+    ))
+  }
+</span>

@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  frameSide?: 'right' | 'left';
+  loading?: 'lazy' | 'eager';
+  imgClass?: string;
+  reveal?: boolean;
+  revealDelay?: string;
+  priority?: boolean;
+}
+
+const {
+  src,
+  alt,
+  frameSide = 'right',
+  loading = 'lazy',
+  imgClass = 'object-[50%_28%]',
+  reveal = true,
+  revealDelay,
+  priority = false,
+} = Astro.props;
+
+const frameInset =
+  frameSide === 'right'
+    ? 'after:inset-[16px_-16px_-16px_16px]'
+    : 'after:inset-[-16px_16px_16px_-16px]';
+
+const imageClasses = [
+  'relative z-0 aspect-[3/4] w-full rounded-[3px] object-cover shadow-[0_32px_70px_-32px_rgba(0,0,0,.85)] [filter:saturate(.92)_contrast(1.04)]',
+  imgClass,
+].join(' ');
+---
+
+<div
+  class:list={[
+    "relative isolate after:absolute after:z-[-1] after:border after:border-gold/80 after:content-['']",
+    frameInset,
+  ]}
+  data-reveal={reveal ? 'image' : undefined}
+  style={revealDelay ? `--reveal-delay:${revealDelay}` : undefined}
+>
+  <Image
+    src={src}
+    alt={alt}
+    widths={[360, 480, 640, 800]}
+    sizes="(min-width: 1024px) 460px, (min-width: 640px) 420px, calc(100vw - 48px)"
+    format="webp"
+    quality={72}
+    loading={priority ? undefined : loading}
+    priority={priority}
+    decoding="async"
+    class={imageClasses}
+  />
+  <!-- Viñeta, sombra interior y filete dorado: integran los bordes de la foto -->
+  <span
+    class="pointer-events-none absolute inset-0 z-10 rounded-[3px] border border-gold/35 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(14,14,15,.62)_100%)] shadow-[inset_0_0_80px_14px_rgba(14,14,15,.7)]"
+    aria-hidden="true"
+  ></span>
+</div>

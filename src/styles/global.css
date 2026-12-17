@@ -1,0 +1,314 @@
+/* Fuentes autoalojadas (subset latino): sin peticiones a Google Fonts */
+@import "@fontsource/cormorant-garamond/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-400-italic.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-500-italic.css";
+@import "@fontsource/jost/latin-400.css";
+@import "@fontsource/jost/latin-500.css";
+@import "@fontsource/jost/latin-600.css";
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e0e0f;
+  --color-ink-soft: #141416;
+  --color-charcoal: #1a1a1c;
+  --color-gold: #c8a96a;
+  --color-gold-light: #e2cf9f;
+  --color-cream: #f3ece0;
+  --color-beige: #d9ccb6;
+  --color-muted: #a79f92;
+  --color-line: #2a2a2c;
+  --color-line-gold: #34322d;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  /* Evita que palabras largas (sobre todo en alemán/nórdico) desborden en móvil */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  blockquote,
+  dt,
+  dd,
+  address {
+    overflow-wrap: break-word;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 3px;
+  }
+
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-gold);
+    border: 2px solid var(--color-ink);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4a463c;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Movimiento sutil y elegante (solo con JS y sin reduced-motion)     */
+/* ------------------------------------------------------------------ */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    opacity: 0.55;
+    transform: scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-item {
+    animation: hero-rise 0.9s var(--ease-out-strong) both;
+    animation-delay: calc(var(--enter, 0) * 90ms + 70ms);
+  }
+
+  .hero-photo-img {
+    animation: hero-zoom 1.7s var(--ease-out-strong) both;
+    animation-delay: 120ms;
+  }
+
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 22px));
+    transition:
+      opacity 0.8s var(--ease-out-strong),
+      transform 0.8s var(--ease-out-strong),
+      clip-path 0.9s var(--ease-in-out-strong);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal='mask'] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .js [data-reveal='image'] {
+    opacity: 0;
+    transform: scale(1.035);
+    transition:
+      opacity 1s var(--ease-out-strong),
+      transform 1.3s var(--ease-out-strong);
+  }
+
+  .js [data-reveal='line'] {
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .js [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .js [data-reveal='mask'].is-revealed {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .js [data-reveal='image'].is-revealed {
+    transform: scale(1);
+  }
+
+  .js [data-reveal='line'].is-revealed {
+    transform: scaleX(1);
+  }
+
+  /* Pasos de «What a session feels like»: se revelan uno a uno (JS en Experience.astro),
+     la línea se dibuja y el número sube en cada paso */
+  .js [data-step] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.75s var(--ease-out-strong),
+      transform 0.75s var(--ease-out-strong);
+  }
+
+  .js [data-step].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .js .step-line {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.9s var(--ease-in-out-strong);
+    transition-delay: 180ms;
+  }
+
+  .js [data-step].is-revealed .step-line {
+    transform: scaleX(1);
+  }
+
+  .js .step-num {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.6s var(--ease-out-strong),
+      transform 0.6s var(--ease-out-strong);
+    transition-delay: 90ms;
+  }
+
+  .js [data-step].is-revealed .step-num {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Barra fina de progreso de lectura, solo navegadores con scroll-driven animations */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 2px;
+  background: var(--color-gold);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Menú móvil */
+.mobile-menu {
+  overflow: hidden;
+  transition:
+    opacity 0.3s var(--ease-out-strong),
+    transform 0.3s var(--ease-out-strong),
+    visibility 0.3s;
+}
+
+.mobile-menu[data-open='false'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu {
+    transition: opacity 0.2s ease;
+  }
+
+  .mobile-menu[data-open='false'] {
+    transform: none;
+  }
+}
+
+/* Flecha del selector de idioma */
+.lang[open] summary svg {
+  transform: rotate(180deg);
+}
+
+/* Lightbox */
+.lightbox {
+  border: 0;
+  background: transparent;
+  color: var(--color-cream);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+}
+
+.lightbox[open] {
+  display: flex;
+}
+
+.lightbox::backdrop {
+  background-color: rgba(8, 8, 9, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: fade-in 0.25s var(--ease-out-strong) both;
+  }
+}

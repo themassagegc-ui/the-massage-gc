@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import aboutImg from '../assets/about.jpg';
+import heroImg from '../assets/hero.jpg';
+import roseQuartzImg from '../assets/rose-quartz.jpg';
+import roomDiplomasImg from '../assets/room-diplomas.jpg';
+import roomTableImg from '../assets/room-table.jpg';
+import { getDictionary } from '../i18n';
+import type { Locale } from '../i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+
+const images = [
+  {
+    img: roomTableImg,
+    alt: t.gallery.alts[0],
+    wrapperClass: 'row-span-2 max-md:col-span-2 max-md:row-span-1',
+    imgClass: '',
+    sizes: '(min-width: 768px) 410px, calc(100vw - 48px)',
+  },
+  {
+    img: roomDiplomasImg,
+    alt: t.gallery.alts[1],
+    wrapperClass: '',
+    imgClass: '',
+    sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
+  },
+  {
+    img: heroImg,
+    alt: t.gallery.alts[2],
+    wrapperClass: '',
+    imgClass: 'object-[50%_60%]',
+    sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
+  },
+  {
+    img: aboutImg,
+    alt: t.gallery.alts[3],
+    wrapperClass: '',
+    imgClass: 'object-[50%_50%]',
+    sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
+  },
+  {
+    img: roseQuartzImg,
+    alt: t.gallery.alts[4],
+    wrapperClass: '',
+    imgClass: 'object-[50%_40%]',
+    sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
+  },
+];
+---
+
+<section id="gallery" class="py-24 sm:py-28 lg:py-32">
+  <div class="mx-auto max-w-[1200px] px-6">
+    <h2
+      class="font-display text-[clamp(36px,4.6vw,58px)] leading-[1.04] font-medium"
+      data-reveal="mask"
+    >
+      {t.gallery.title}
+    </h2>
+
+    <div
+      class="mt-10 grid auto-rows-[190px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:auto-rows-[260px] md:grid-cols-[1.2fr_1fr_1fr]"
+    >
+      {
+        images.map((image, i) => (
+          <button
+            type="button"
+            class:list={[
+              'group relative block h-full w-full cursor-pointer overflow-hidden border-0 bg-charcoal p-0 text-left',
+              image.wrapperClass,
+            ]}
+            data-lightbox-item
+            data-src={image.img.src}
+            data-caption={image.alt}
+            aria-label={`${t.gallery.view}: ${image.alt}`}
+            data-reveal="image"
+            style={`--reveal-delay:${i * 80}ms`}
+          >
+            <Image
+              src={image.img}
+              alt={image.alt}
+              widths={[240, 400, 560, 720]}
+              sizes={image.sizes}
+              format="webp"
+              quality={70}
+              loading="lazy"
+              decoding="async"
+              class={`h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05] ${image.imgClass}`}
+            />
+            <span
+              class="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              aria-hidden="true"
+            />
+            <span
+              class="pointer-events-none absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full border border-gold-light/60 bg-ink/70 text-gold-light opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<dialog id="lightbox" class="lightbox fixed inset-0 m-0 h-full w-full bg-transparent" aria-label={t.gallery.title}>
+  <div class="m-auto flex max-h-[92svh] w-[min(92vw,1100px)] flex-col">
+    <img id="lightbox-img" src="" alt="" class="max-h-[78svh] w-full object-contain" />
+    <div class="mt-4 flex items-center justify-between gap-4 text-[13.5px] text-beige">
+      <p id="lightbox-caption" class="max-w-[70ch] text-muted"></p>
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          id="lightbox-prev"
+          class="flex size-10 cursor-pointer items-center justify-center border border-[#3a3a3c] bg-transparent text-beige transition-colors hover:border-gold hover:text-gold-light"
+          aria-label={t.gallery.prev}
+        >
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="lightbox-next"
+          class="flex size-10 cursor-pointer items-center justify-center border border-[#3a3a3c] bg-transparent text-beige transition-colors hover:border-gold hover:text-gold-light"
+          aria-label={t.gallery.next}
+        >
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="flex size-10 cursor-pointer items-center justify-center border border-[#3a3a3c] bg-transparent text-beige transition-colors hover:border-gold hover:text-gold-light"
+          aria-label={t.gallery.close}
+        >
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const caption = document.getElementById('lightbox-caption');
+  const items = Array.from(document.querySelectorAll('[data-lightbox-item]'));
+  let current = 0;
+
+  if (dialog && lightboxImg && caption && items.length) {
+    const show = (index) => {
+      current = (index + items.length) % items.length;
+      const item = items[current];
+      lightboxImg.src = item.dataset.src ?? '';
+      const text = item.dataset.caption ?? '';
+      lightboxImg.alt = text;
+      caption.textContent = text;
+    };
+
+    items.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        show(index);
+        dialog.showModal();
+      });
+    });
+
+    document.getElementById('lightbox-close')?.addEventListener('click', () => dialog.close());
+    document.getElementById('lightbox-prev')?.addEventListener('click', () => show(current - 1));
+    document.getElementById('lightbox-next')?.addEventListener('click', () => show(current + 1));
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+  }
+</script>

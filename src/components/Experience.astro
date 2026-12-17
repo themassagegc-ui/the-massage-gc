@@ -1,0 +1,86 @@
+---
+import { getDictionary } from '../i18n';
+import type { Locale } from '../i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section id="experience" class="bg-charcoal py-24 sm:py-28 lg:py-32">
+  <div class="mx-auto max-w-[1200px] px-6">
+    <h2
+      class="max-w-[720px] font-display text-[clamp(36px,4.6vw,58px)] leading-[1.04] font-medium"
+      data-reveal="mask"
+    >
+      {t.experience.title}
+    </h2>
+
+    <ol class="mt-12 grid list-none grid-cols-1 gap-8 p-0 lg:grid-cols-5 lg:gap-7">
+      {
+        t.experience.steps.map((step, i) => (
+          <li class="relative border-t border-[#3a372f] pt-6 lg:pt-7" data-step>
+            <span class="step-line absolute top-[-1px] left-0 h-px w-full bg-gold" aria-hidden="true" />
+            <span
+              class="step-num absolute -top-[15px] left-0 bg-charcoal pr-3 font-body text-[22px] leading-none font-semibold tracking-[-.01em] text-gold tabular-nums lg:-top-[17px] lg:text-[24px]"
+              aria-hidden="true"
+            >
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <b class="block font-display text-[22px] leading-[1.15] font-medium text-cream hyphens-auto lg:text-[24px]">
+              {step.title}
+            </b>
+            <span class="mt-2 block text-[15px] leading-[1.7] text-beige lg:text-[16.5px]">{step.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  const steps = Array.from(document.querySelectorAll('[data-step]'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (steps.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      steps.forEach((step) => step.classList.add('is-revealed'));
+    } else {
+      const queue = [];
+      let timer = null;
+      let nextAllowed = 0;
+      const gap = 450;
+
+      const pump = () => {
+        timer = null;
+        if (!queue.length) return;
+        const wait = nextAllowed - performance.now();
+        if (wait > 0) {
+          timer = setTimeout(pump, wait);
+          return;
+        }
+        const el = queue.shift();
+        el.classList.add('is-revealed');
+        nextAllowed = performance.now() + gap;
+        timer = setTimeout(pump, gap);
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            queue.push(entry.target);
+            if (!timer) pump();
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.2 },
+      );
+
+      steps.forEach((step) => observer.observe(step));
+    }
+  }
+</script>

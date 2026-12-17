@@ -1,0 +1,81 @@
+---
+import { reviews } from '../data/reviews';
+import { site } from '../data/site';
+import { getDictionary } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import Button from './Button.astro';
+import Stars from './Stars.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const countLabel = t.reviews.count;
+---
+
+<section id="reviews" class="bg-charcoal py-24 sm:py-28 lg:py-32">
+  <div class="mx-auto max-w-[1200px] px-6">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <h2
+        class="max-w-[640px] font-display text-[clamp(36px,4.6vw,58px)] leading-[1.04] font-medium"
+        data-reveal="mask"
+      >
+        {t.reviews.title}
+      </h2>
+      <div
+        class="flex items-center gap-4"
+        role="group"
+        aria-label={`${t.reviews.rating} · ${countLabel}`}
+        data-reveal
+        style="--reveal-delay:100ms"
+      >
+        <span class="font-display text-[52px] leading-none font-medium text-gold-light tabular-nums">
+          {site.rating.value.toFixed(1)}
+        </span>
+        <div>
+          <Stars class="text-gold" size="size-[15px]" />
+          <p class="mt-1 text-[13px] text-muted lg:text-[14px]">{countLabel}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        reviews.map((review, i) => (
+          <figure
+            class="flex flex-col border border-line-gold bg-ink-soft/60 p-7"
+            data-reveal
+            style={`--reveal-delay:${i * 90}ms`}
+          >
+            <div class="flex items-center justify-between gap-3">
+              <Stars class="text-gold" size="size-[14px]" />
+              <span class="text-[11px] font-medium tracking-[.18em] text-muted uppercase lg:text-[11.5px]">
+                {t.reviews.google}
+              </span>
+            </div>
+            <blockquote class="mt-5 flex-1 text-[15px] leading-[1.8] text-beige lg:text-[16px]">
+              “{review.text[locale]}”
+            </blockquote>
+            <figcaption class="mt-6 border-t border-line pt-5">
+              <span class="block font-display text-[22px] leading-none text-gold-light lg:text-[23px]">
+                {review.author}
+              </span>
+              <span class="mt-1.5 block text-[12px] text-muted lg:text-[13px]">{t.reviews.translated}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-3.5" data-reveal>
+      <Button href={site.mapsReviewsUrl} variant="fill" target="_blank" rel="noopener noreferrer">
+        {t.reviews.viewAll}
+      </Button>
+      <Button href={site.mapsReviewsUrl} target="_blank" rel="noopener noreferrer">
+        {t.reviews.leave}
+      </Button>
+    </div>
+  </div>
+</section>

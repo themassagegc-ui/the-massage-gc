@@ -1,0 +1,142 @@
+---
+import { site } from '../data/site';
+import { getDictionary } from '../i18n';
+import { localeMeta, type Locale } from '../i18n/locales';
+import Button from './Button.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const mapSrc = `https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&hl=${localeMeta[locale].htmlLang}&z=17&output=embed`;
+---
+
+<section id="location" class="py-24 sm:py-28 lg:py-32">
+  <div class="mx-auto grid max-w-[1200px] gap-12 px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+    <div>
+      <h2
+        class="max-w-[14ch] font-display text-[clamp(36px,4.6vw,58px)] leading-[1.04] font-medium"
+        data-reveal="mask"
+      >
+        {t.location.title}
+      </h2>
+
+      <address
+        class="mt-7 text-[17px] leading-[1.85] text-beige not-italic lg:text-[18.5px]"
+        data-reveal
+        style="--reveal-delay:60ms"
+      >
+        {site.address.street}<br />
+        {site.address.postalCode} {site.address.city}<br />
+        Gran Canaria, {t.location.country}
+      </address>
+
+      <p
+        class="mt-4 max-w-[48ch] text-[15px] leading-[1.75] text-muted lg:text-[16px]"
+        data-reveal
+        style="--reveal-delay:100ms"
+      >
+        {t.location.areas}
+      </p>
+
+      <div class="mt-7" data-reveal style="--reveal-delay:140ms">
+        <a
+          href={site.phoneHref}
+          class="text-[15.5px] text-cream underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-light lg:text-[16.5px]"
+        >{site.phoneDisplay}</a>
+      </div>
+
+      <div class="mt-9" data-reveal style="--reveal-delay:180ms">
+        <p class="text-[12px] font-medium tracking-[.22em] text-gold uppercase lg:text-[13px]">
+          {t.location.hoursTitle}
+        </p>
+        <dl class="mt-4 max-w-[420px] divide-y divide-line border-y border-line text-[15px] lg:text-[16.5px]">
+          {
+            t.location.hours.map((row) => (
+              <div class="flex items-center justify-between gap-6 py-3">
+                <dt class="text-beige">{row.days}</dt>
+                <dd class="text-cream/90 tabular-nums">{row.time}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="mt-9" data-reveal style="--reveal-delay:220ms">
+        <Button href={site.mapsDirectionsUrl} target="_blank" rel="noopener noreferrer">
+          {t.location.directions}
+        </Button>
+      </div>
+    </div>
+
+    <!-- Fachada del mapa: Google Maps solo se carga si el usuario pulsa el botón -->
+    <div
+      class="relative min-h-[360px] overflow-hidden border border-line-gold bg-ink-soft lg:min-h-[460px]"
+      data-map
+      data-src={mapSrc}
+      data-title={t.location.mapTitle}
+      data-reveal="image"
+      style="--reveal-delay:120ms"
+    >
+      <div
+        class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_center,#1b1914_0%,#111112_72%)] px-6 text-center"
+        data-map-facade
+      >
+        <span
+          class="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(200,169,106,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(200,169,106,.16)_1px,transparent_1px)] [background-size:44px_44px]"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="relative flex size-14 items-center justify-center rounded-full border border-gold/50 bg-gold/10 text-gold-light"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+        </span>
+        <div class="relative">
+          <p class="font-display text-[26px] leading-none text-cream">THE MASSAGE GC</p>
+          <p class="mt-2 text-[13.5px] tracking-[.04em] text-muted">
+            {site.address.street} · {site.address.city}
+          </p>
+        </div>
+        <button
+          type="button"
+          data-map-load
+          class="relative mt-2 inline-flex cursor-pointer items-center justify-center gap-2 border border-gold/70 bg-transparent px-[22px] py-[12px] text-[12px] font-medium tracking-[.14em] text-cream uppercase transition-[background-color,color,border-color] duration-300 ease-out hover:border-gold hover:bg-gold hover:text-ink focus-visible:bg-gold-light focus-visible:text-ink"
+        >{t.location.mapLoad}</button>
+        <a
+          href={site.mapsReviewsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative text-[13.5px] text-beige underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-light"
+        >{t.location.mapExternal}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const map = document.querySelector('[data-map]');
+  const mapButton = map?.querySelector('[data-map-load]');
+
+  mapButton?.addEventListener('click', () => {
+    if (!(map instanceof HTMLElement)) return;
+    const src = map.dataset.src;
+    const title = map.dataset.title ?? '';
+    if (!src) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = title;
+    iframe.loading = 'eager';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.style.cssText =
+      'position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.88) sepia(.12)';
+    map.replaceChildren(iframe);
+    iframe.focus();
+  });
+</script>

@@ -1,0 +1,39 @@
+---
+import { getDictionary } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import Layout from '../layouts/Layout.astro';
+import About from './About.astro';
+import Booking from './Booking.astro';
+import Experience from './Experience.astro';
+import Footer from './Footer.astro';
+import Gallery from './Gallery.astro';
+import Hero from './Hero.astro';
+import Location from './Location.astro';
+import Nav from './Nav.astro';
+import Reviews from './Reviews.astro';
+import Treatments from './Treatments.astro';
+import WhatsAppFloat from './WhatsAppFloat.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Layout locale={locale} title={t.meta.title} description={t.meta.description}>
+  <Nav locale={locale} />
+  <main id="main">
+    <Hero locale={locale} />
+    <About locale={locale} />
+    <Treatments locale={locale} />
+    <Experience locale={locale} />
+    <Gallery locale={locale} />
+    <Reviews locale={locale} />
+    <Location locale={locale} />
+    <Booking locale={locale} />
+  </main>
+  <Footer locale={locale} />
+  <WhatsAppFloat locale={locale} />
+</Layout>
