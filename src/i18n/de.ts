@@ -35,7 +35,7 @@ const de: Dictionary = {
     proofLanguages: 'Wir sprechen Deutsch, Englisch & Spanisch',
     scroll: 'Scrollen',
     imageAlt:
-      'Adrián bei einer Tiefengewebsmassage im abgedunkelten Behandlungsraum in Arguineguín',
+      'Adrián bei einer Tiefengewebsmassage im Behandlungsraum in Arguineguín',
   },
   about: {
     title: 'Therapie, die zuerst zuhört.',
@@ -49,7 +49,7 @@ const de: Dictionary = {
     ],
     signatureName: 'Adrián Alonso',
     signatureRole: 'Massagetherapeut · Arguineguín',
-    imageAlt: 'Adrián Alonso, Massagetherapeut, arbeitet am Rücken eines Klienten',
+    imageAlt: 'Adrián Alonso, Massagetherapeut in Arguineguín',
   },
   treatments: {
     title: 'Massagen & Preise',
@@ -89,11 +89,11 @@ const de: Dictionary = {
   gallery: {
     title: 'Im Behandlungsraum',
     alts: [
-      'Massageliege mit Zertifikaten und Pflanzen im Behandlungsraum',
-      'Behandlungsraum mit gerahmten Diplomen und Tageslicht',
-      'Manuelle Technik im unteren Rücken während einer Sitzung',
-      'Tiefengewebstechnik mit dem Unterarm am Rücken',
+      'Tiefengewebsmassage am Rücken eines Klienten im Behandlungsraum',
       'Nacken- und Schultermassage mit einem Rosenquarz-Werkzeug',
+      'Gezielte Unterarmtechnik während einer Massagesitzung',
+      'Rückenmassage mit den Händen während einer Sitzung',
+      'Langsamer, gezielter Druck auf den Rücken während einer Massage',
     ],
     view: 'Foto ansehen',
     close: 'Schließen',

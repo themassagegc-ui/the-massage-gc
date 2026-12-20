@@ -35,7 +35,7 @@ const es: Dictionary = {
     proofLanguages: 'Se habla inglés, español y alemán',
     scroll: 'Desliza',
     imageAlt:
-      'Adrián dando un masaje de tejido profundo en la sala de tratamiento en penumbra de Arguineguín',
+      'Adrián dando un masaje de tejido profundo en la sala de tratamiento de Arguineguín',
   },
   about: {
     title: 'Terapia que escucha primero.',
@@ -49,7 +49,7 @@ const es: Dictionary = {
     ],
     signatureName: 'Adrián Alonso',
     signatureRole: 'Masajista · Arguineguín',
-    imageAlt: 'Adrián Alonso, masajista, trabajando la espalda de un cliente',
+    imageAlt: 'Adrián Alonso, masajista en Arguineguín',
   },
   treatments: {
     title: 'Masajes y precios',
@@ -89,11 +89,11 @@ const es: Dictionary = {
   gallery: {
     title: 'Dentro de la sala',
     alts: [
-      'Camilla de masaje con certificados y plantas en la sala de tratamiento',
-      'Sala de tratamiento con diplomas enmarcados y luz natural',
-      'Técnica manual en la zona lumbar durante una sesión',
-      'Técnica de antebrazo en tejido profundo sobre la espalda',
+      'Masaje de tejido profundo en la espalda de un cliente en la sala de tratamiento',
       'Masaje de cuello y hombros con una herramienta de cuarzo rosa',
+      'Técnica focalizada con el antebrazo durante una sesión de masaje',
+      'Masaje de espalda con las manos durante una sesión',
+      'Presión lenta y focalizada en la espalda durante un masaje',
     ],
     view: 'Ver foto',
     close: 'Cerrar',

@@ -35,7 +35,7 @@ const sv: Dictionary = {
     proofLanguages: 'Vi talar engelska, spanska och tyska',
     scroll: 'Skrolla',
     imageAlt:
-      'Adrián ger djupvävnadsmassage i det dämpat belysta behandlingsrummet i Arguineguín',
+      'Adrián ger djupvävnadsmassage i behandlingsrummet i Arguineguín',
   },
   about: {
     title: 'Behandling som lyssnar först.',
@@ -49,7 +49,7 @@ const sv: Dictionary = {
     ],
     signatureName: 'Adrián Alonso',
     signatureRole: 'Massör · Arguineguín',
-    imageAlt: 'Adrián Alonso, massör, arbetar på en klients rygg',
+    imageAlt: 'Adrián Alonso, massör i Arguineguín',
   },
   treatments: {
     title: 'Massage och priser',
@@ -89,11 +89,11 @@ const sv: Dictionary = {
   gallery: {
     title: 'Inne i behandlingsrummet',
     alts: [
-      'Massagebänk med certifikat och växter i behandlingsrummet',
-      'Behandlingsrum med inramade diplom och dagsljus',
-      'Manuell teknik på ländryggen under en behandling',
-      'Djupvävnadsteknik med underarm på ryggen',
+      'Djupvävnadsmassage på en klients rygg i behandlingsrummet',
       'Nack- och axelmassage med ett rosenkvartsverktyg',
+      'Riktad underarmsteknik under en massagebehandling',
+      'Ryggmassage med händerna under en behandling',
+      'Långsamt, riktat tryck på ryggen under en massage',
     ],
     view: 'Visa bild',
     close: 'Stäng',

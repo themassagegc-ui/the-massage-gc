@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import aboutImg from '../assets/about.jpg';
-import heroImg from '../assets/hero.jpg';
-import roseQuartzImg from '../assets/rose-quartz.jpg';
-import roomDiplomasImg from '../assets/room-diplomas.jpg';
-import roomTableImg from '../assets/room-table.jpg';
+import galleryBackImg from '../assets/gallery-back.webp';
+import galleryHandsImg from '../assets/gallery-hands.webp';
+import galleryStretchImg from '../assets/gallery-stretch.webp';
+import galleryToolImg from '../assets/gallery-tool.webp';
+import heroImg from '../assets/hero.webp';
 import { getDictionary } from '../i18n';
 import type { Locale } from '../i18n/locales';
 
@@ -17,38 +17,38 @@ const t = getDictionary(locale);
 
 const images = [
   {
-    img: roomTableImg,
+    img: galleryBackImg,
     alt: t.gallery.alts[0],
     wrapperClass: 'row-span-2 max-md:col-span-2 max-md:row-span-1',
-    imgClass: '',
+    imgClass: 'object-[50%_50%] md:object-[50%_35%]',
     sizes: '(min-width: 768px) 410px, calc(100vw - 48px)',
   },
   {
-    img: roomDiplomasImg,
+    img: galleryToolImg,
     alt: t.gallery.alts[1],
     wrapperClass: '',
-    imgClass: '',
+    imgClass: 'object-[50%_45%]',
+    sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
+  },
+  {
+    img: galleryStretchImg,
+    alt: t.gallery.alts[2],
+    wrapperClass: '',
+    imgClass: 'object-[50%_35%]',
     sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
   },
   {
     img: heroImg,
-    alt: t.gallery.alts[2],
+    alt: t.gallery.alts[3],
     wrapperClass: '',
     imgClass: 'object-[50%_60%]',
     sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
   },
   {
-    img: aboutImg,
-    alt: t.gallery.alts[3],
-    wrapperClass: '',
-    imgClass: 'object-[50%_50%]',
-    sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
-  },
-  {
-    img: roseQuartzImg,
+    img: galleryHandsImg,
     alt: t.gallery.alts[4],
     wrapperClass: '',
-    imgClass: 'object-[50%_40%]',
+    imgClass: 'object-[50%_45%]',
     sizes: '(min-width: 768px) 340px, calc(50vw - 24px)',
   },
 ];
@@ -84,7 +84,7 @@ const images = [
             <Image
               src={image.img}
               alt={image.alt}
-              widths={[240, 400, 560, 720]}
+              widths={[240, 400, 560]}
               sizes={image.sizes}
               format="webp"
               quality={70}

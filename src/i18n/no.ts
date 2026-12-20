@@ -34,7 +34,7 @@ const no: Dictionary = {
     proofSessions: 'Timer fra 60 til 90 minutter',
     proofLanguages: 'Vi snakker engelsk, spansk og tysk',
     scroll: 'Bla ned',
-    imageAlt: 'Adrián gir dypvevsmassasje i det dempede behandlingsrommet i Arguineguín',
+    imageAlt: 'Adrián gir dypvevsmassasje i behandlingsrommet i Arguineguín',
   },
   about: {
     title: 'Behandling som lytter først.',
@@ -48,7 +48,7 @@ const no: Dictionary = {
     ],
     signatureName: 'Adrián Alonso',
     signatureRole: 'Massør · Arguineguín',
-    imageAlt: 'Adrián Alonso, massør, jobber på ryggen til en klient',
+    imageAlt: 'Adrián Alonso, massør i Arguineguín',
   },
   treatments: {
     title: 'Massasjer og priser',
@@ -88,11 +88,11 @@ const no: Dictionary = {
   gallery: {
     title: 'Inne i behandlingsrommet',
     alts: [
-      'Massasjebenk med sertifikater og planter i behandlingsrommet',
-      'Behandlingsrom med innrammede diplomer og dagslys',
-      'Manuell teknikk på korsryggen under en time',
-      'Dypvevsteknikk med underarm på ryggen',
+      'Dypvevsmassasje på ryggen til en klient i behandlingsrommet',
       'Nakke- og skuldermassasje med et rosekvartsverktøy',
+      'Målrettet underarmteknikk under en massasjetime',
+      'Ryggmassasje med hendene under en time',
+      'Rolig, målrettet trykk på ryggen under en massasje',
     ],
     view: 'Se bilde',
     close: 'Lukk',

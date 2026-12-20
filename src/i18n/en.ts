@@ -35,7 +35,7 @@ const en: Dictionary = {
     proofLanguages: 'EN · ES · DE spoken here',
     scroll: 'Scroll',
     imageAlt:
-      'Adrián giving a deep tissue massage in the dimly lit treatment room in Arguineguín',
+      'Adrián giving a deep tissue massage in the treatment room in Arguineguín',
   },
   about: {
     title: 'Therapy that listens first.',
@@ -49,7 +49,7 @@ const en: Dictionary = {
     ],
     signatureName: 'Adrián Alonso',
     signatureRole: 'Massage therapist · Arguineguín',
-    imageAlt: "Adrián Alonso, massage therapist, working on a client's back",
+    imageAlt: 'Adrián Alonso, massage therapist in Arguineguín',
   },
   treatments: {
     title: 'Massage treatments & prices',
@@ -89,11 +89,11 @@ const en: Dictionary = {
   gallery: {
     title: 'Inside the treatment room',
     alts: [
-      'Massage table with certificates and plants in the treatment room',
-      'Treatment room with framed diplomas and natural light',
-      'Hands-on lower back technique during a session',
-      'Deep tissue forearm technique on the back',
+      "Deep tissue massage on a client's back in the treatment room",
       'Neck and shoulder massage with a rose quartz tool',
+      'Focused forearm technique during a massage session',
+      'Back massage with the hands during a session',
+      'Slow, focused pressure on the back during a massage',
     ],
     view: 'View photo',
     close: 'Close',

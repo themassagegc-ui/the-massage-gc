@@ -35,7 +35,7 @@ const it: Dictionary = {
     proofLanguages: 'Parliamo inglese, spagnolo e tedesco',
     scroll: 'Scorri',
     imageAlt:
-      'Adrián mentre esegue un massaggio profondo nella sala trattamento in penombra ad Arguineguín',
+      'Adrián mentre esegue un massaggio profondo nella sala trattamento ad Arguineguín',
   },
   about: {
     title: 'Terapia che prima ascolta.',
@@ -49,7 +49,7 @@ const it: Dictionary = {
     ],
     signatureName: 'Adrián Alonso',
     signatureRole: 'Massaggiatore · Arguineguín',
-    imageAlt: 'Adrián Alonso, massaggiatore, al lavoro sulla schiena di un cliente',
+    imageAlt: 'Adrián Alonso, massaggiatore ad Arguineguín',
   },
   treatments: {
     title: 'Massaggi e prezzi',
@@ -89,11 +89,11 @@ const it: Dictionary = {
   gallery: {
     title: 'Nella sala trattamento',
     alts: [
-      'Lettino con certificati e piante nella sala trattamento',
-      'Sala trattamento con diplomi incorniciati e luce naturale',
-      'Tecnica manuale sulla zona lombare durante una seduta',
-      "Tecnica dell'avambraccio sul tessuto profondo della schiena",
+      'Massaggio profondo sulla schiena di un cliente nella sala trattamento',
       'Massaggio a collo e spalle con uno strumento in quarzo rosa',
+      "Tecnica mirata con l'avambraccio durante una seduta di massaggio",
+      'Massaggio alla schiena con le mani durante una seduta',
+      'Pressione lenta e mirata sulla schiena durante un massaggio',
     ],
     view: 'Vedi foto',
     close: 'Chiudi',
