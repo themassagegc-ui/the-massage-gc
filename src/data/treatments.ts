@@ -354,4 +354,138 @@ export const treatments: Treatment[] = [
       },
     },
   },
+  {
+    id: 'deep-tissue-cupping',
+    price: 70,
+    minutes: 60,
+    copy: {
+      en: {
+        name: 'Deep Tissue & Cupping Therapy Full Body',
+        summary:
+          'A therapeutic deep tissue massage combined with cupping therapy to help release deep muscle tension, improve local circulation and reduce muscular tightness.',
+        highlights: [
+          'Targeted deep tissue techniques with carefully applied suction cups',
+          'Addresses restricted soft tissue, muscle stiffness and tension',
+          'Ideal for chronic muscle tightness, physical fatigue and deeper muscle recovery',
+        ],
+      },
+      es: {
+        name: 'Tejido profundo con ventosas, cuerpo completo',
+        summary:
+          'Un masaje terapéutico de tejido profundo combinado con terapia de ventosas para ayudar a liberar la tensión muscular profunda, mejorar la circulación local y reducir la rigidez muscular.',
+        highlights: [
+          'Técnicas dirigidas de tejido profundo con ventosas colocadas con precisión',
+          'Aborda tejido blando restringido, rigidez muscular y tensión',
+          'Ideal para tensión muscular crónica, fatiga física o una recuperación muscular más profunda',
+        ],
+      },
+      de: {
+        name: 'Tiefengewebe & Schröpftherapie, ganzer Körper',
+        summary:
+          'Eine therapeutische Tiefengewebsmassage kombiniert mit Schröpftherapie, um tiefe Muskelspannungen zu lösen, die lokale Durchblutung zu verbessern und muskuläre Verspannungen zu reduzieren.',
+        highlights: [
+          'Gezielte Tiefengewebstechniken mit sorgfältig gesetzten Schröpfgläsern',
+          'Behandelt verklebtes Weichteilgewebe, Muskelsteifheit und Verspannungen',
+          'Ideal bei chronischer Muskelspannung, körperlicher Müdigkeit und für eine tiefere Muskelregeneration',
+        ],
+      },
+      it: {
+        name: 'Tessuto profondo e coppette, tutto il corpo',
+        summary:
+          'Un massaggio terapeutico profondo combinato con la terapia con coppette per aiutare a sciogliere le tensioni muscolari profonde, migliorare la circolazione locale e ridurre la rigidità muscolare.',
+        highlights: [
+          'Tecniche mirate di tessuto profondo con coppette applicate con cura',
+          'Agisce su tessuto molle limitato, rigidità muscolare e tensione',
+          'Ideale per tensione muscolare cronica, stanchezza fisica o un recupero muscolare più profondo',
+        ],
+      },
+      no: {
+        name: 'Dypvev og koppterapi, hele kroppen',
+        summary:
+          'En terapeutisk dypvevsmassasje kombinert med koppterapi for å løse dype muskelspenninger, bedre lokal sirkulasjon og redusere muskulær stivhet.',
+        highlights: [
+          'Målrettede dypvevsteknikker med nøye plasserte kopper',
+          'Behandler begrenset bløtvev, muskelstivhet og spenninger',
+          'Ideelt for kronisk muskelspenning, fysisk tretthet eller dypere muskelrestituasjon',
+        ],
+      },
+      sv: {
+        name: 'Djupvävnad & koppterapi, hela kroppen',
+        summary:
+          'En terapeutisk djupvävnadsmassage kombinerad med koppterapi för att hjälpa till att lossa djupa muskelspänningar, förbättra den lokala cirkulationen och minska muskulär stelhet.',
+        highlights: [
+          'Riktade djupvävnadstekniker med omsorgsfullt placerade koppar',
+          'Behandlar begränsad mjukvävnad, muskelstelhet och spänningar',
+          'Perfekt vid kronisk muskelspänning, fysisk trötthet eller djupare muskelåterhämtning',
+        ],
+      },
+    },
+  },
+  {
+    id: 'deep-tissue-legs',
+    price: 65,
+    minutes: 60,
+    copy: {
+      en: {
+        name: 'Deep Tissue Legs Recovery',
+        summary:
+          'A focused deep tissue massage designed to release muscle tension, reduce tightness and improve circulation in the legs.',
+        highlights: [
+          'Releases muscle tension and reduces tightness in the legs',
+          'Improves circulation in the legs',
+          'Ideal for athletes, tired legs and muscle recovery',
+        ],
+      },
+      es: {
+        name: 'Recuperación de piernas con tejido profundo',
+        summary:
+          'Un masaje de tejido profundo focalizado, diseñado para liberar la tensión muscular, reducir la rigidez y mejorar la circulación en las piernas.',
+        highlights: [
+          'Libera la tensión muscular y reduce la rigidez en las piernas',
+          'Mejora la circulación en las piernas',
+          'Ideal para deportistas, piernas cansadas y recuperación muscular',
+        ],
+      },
+      de: {
+        name: 'Beinregeneration mit Tiefengewebe',
+        summary:
+          'Eine gezielte Tiefengewebsmassage, die darauf ausgelegt ist, Muskelspannungen zu lösen, Steifheit zu reduzieren und die Durchblutung in den Beinen zu verbessern.',
+        highlights: [
+          'Löst Muskelspannungen und reduziert Steifheit in den Beinen',
+          'Verbessert die Durchblutung in den Beinen',
+          'Ideal für Sportler, müde Beine und die Muskelregeneration',
+        ],
+      },
+      it: {
+        name: 'Recupero gambe in tessuto profondo',
+        summary:
+          'Un massaggio profondo mirato, pensato per sciogliere la tensione muscolare, ridurre la rigidità e migliorare la circolazione nelle gambe.',
+        highlights: [
+          'Scioglie la tensione muscolare e riduce la rigidità nelle gambe',
+          'Migliora la circolazione nelle gambe',
+          'Ideale per sportivi, gambe stanche e recupero muscolare',
+        ],
+      },
+      no: {
+        name: 'Beinrestituasjon med dypvev',
+        summary:
+          'En målrettet dypvevsmassasje utformet for å løse muskelspenninger, redusere stivhet og bedre sirkulasjonen i bena.',
+        highlights: [
+          'Løser muskelspenninger og reduserer stivhet i bena',
+          'Bedrer sirkulasjonen i bena',
+          'Ideelt for idrettsutøvere, trøtte bein og muskelrestituasjon',
+        ],
+      },
+      sv: {
+        name: 'Benåterhämtning med djupvävnad',
+        summary:
+          'En riktad djupvävnadsmassage utformad för att lossa muskelspänningar, minska stelhet och förbättra cirkulationen i benen.',
+        highlights: [
+          'Lossar muskelspänningar och minskar stelhet i benen',
+          'Förbättrar cirkulationen i benen',
+          'Perfekt för idrottare, trötta ben och muskelåterhämtning',
+        ],
+      },
+    },
+  },
 ];
